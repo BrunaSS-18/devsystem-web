@@ -1,14 +1,15 @@
-import React from 'react'
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import Login from '../Pages/Login'
 import Sobre from '../Pages/Sobre'
 import Navbar from '../Components/Navbar'
 import HomeLogado from '../Pages/HomeLogado'
 import Pessoas from '../Pages/Pessoas'
+import { useAuth } from '../Context/AuthContext'
+import RouterLogica from '../Components/RouterLogica'
 
 export default function Router() {
 
-  const logado = sessionStorage.getItem("logado")
+  const {logado} = useAuth
 
   return (
     <BrowserRouter>
@@ -17,7 +18,7 @@ export default function Router() {
             <Route 
               path="/" 
               element = {
-                logado === "true"
+                logado
                 ? <Navigate to = "/homeLogado" />
                 : <Login />
               }
@@ -26,18 +27,18 @@ export default function Router() {
             <Route 
               path="/homeLogado" 
               element = {
-                logado === "true"
-                ? <HomeLogado/>
-                : <Navigation to="/" />
+                <RouterLogica>
+                  <HomeLogado/>
+                </RouterLogica>
               }
             />
 
             <Route 
               path='/pessoas' 
               element = {
-                sessionStorage.getItem("logado") === "true"
-                  ? <Pessoas/>
-                  : <Navigate to="/" replace/>
+                <RouterLogica>
+                  <Pessoas/>
+                </RouterLogica>
               }
             />
 
