@@ -1,12 +1,13 @@
-import { Navigate } from 'react-router-dom'
+import { Navigate, Outlet } from 'react-router-dom'
 import { useAuth } from '../Context/AuthContext'
 
-export default function RouterLogica({children}) {
+export default function RouterLogica() {
   const {logado} = useAuth()
 
   if (!logado) {
     return <Navigate to="/" replace />
   }
 
-  return children
+  //Exibe as rotas filhas dentro da rota pai
+  return <Outlet/>
 }

@@ -1,15 +1,11 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
-import Login from '../Pages/Login'
-import Sobre from '../Pages/Sobre'
-import Navbar from '../Components/Navbar'
-import HomeLogado from '../Pages/HomeLogado'
-import Pessoas from '../Pages/Pessoas'
+import { Login, Sobre, HomeLogado, Pessoas } from "../Pages"
+import{ Navbar, RouterLogica } from "../Components"
 import { useAuth } from '../Context/AuthContext'
-import RouterLogica from '../Components/RouterLogica'
 
 export default function Router() {
 
-  const {logado} = useAuth
+  const {logado} = useAuth()
 
   return (
     <BrowserRouter>
@@ -22,25 +18,13 @@ export default function Router() {
                 ? <Navigate to = "/homeLogado" />
                 : <Login />
               }
-              />
+            />
             <Route path="/sobre" element = {<Sobre/>}/>
-            <Route 
-              path="/homeLogado" 
-              element = {
-                <RouterLogica>
-                  <HomeLogado/>
-                </RouterLogica>
-              }
-            />
 
-            <Route 
-              path='/pessoas' 
-              element = {
-                <RouterLogica>
-                  <Pessoas/>
-                </RouterLogica>
-              }
-            />
+            <Route element={<RouterLogica/>}>
+              <Route path="/homeLogado" element={<HomeLogado/>}/>
+              <Route path="/pessoas" element={<Pessoas/>}/>
+            </Route>
 
             {/* Redireciona rotas inexistentes para a página inicial */}
             <Route path='*' element={<Navigate to="/" replace />} />
