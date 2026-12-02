@@ -1,4 +1,3 @@
-import React from 'react'
 import "../Styles/Login.scss"
 import { useState } from 'react'
 import axios from 'axios'
